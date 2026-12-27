@@ -1,0 +1,14 @@
+# IDE and editor files
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*~
+
+# Build outputs
+*.o
+*.elf
+*.eep
+*.map
+*.lst
