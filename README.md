@@ -72,6 +72,12 @@ To validate it:
 
 No successful compiler build or end-to-end Proteus simulation is claimed at this stage.
 
+## HEX file and Proteus firmware path
+
+The repository contains a `lebas.hex` file, but its build provenance and correspondence to the current `lebas.c` source have not been verified. Do not treat it as a confirmed build of the checked-in source.
+
+The Proteus project currently references a separate relative HEX path: `..\\Projects\\Debug\\Exe\\lebas.hex`. This path may not resolve to the repository-root `lebas.hex` when the project is opened on another computer. After building the firmware with the selected toolchain, update the ATmega32 program-file setting in Proteus to point to the newly generated HEX file, then verify the simulation.
+
 ## Known limitations
 
 - The checked-in C source contains syntax errors in the `Motor_control` and `PWM_set_speed` function declarations.

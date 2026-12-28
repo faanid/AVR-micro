@@ -24,6 +24,12 @@ These are software delays and output toggles. They do not prove that the simulat
 6. **Toolchain dependency:** the includes and LCD calls are CodeVisionAVR-specific. A build command or CI job should only be added after the intended compiler/version and project configuration are confirmed.
 7. **Blocking control flow:** long `delay_ms()` calls prevent the firmware from checking inputs or responding to faults during each stage.
 
+## HEX artifact and simulator reference
+
+- The repository-root `lebas.hex` is present, but its compiler version, source revision, and build provenance are unknown. Its presence alone does not establish that it was generated from the current `lebas.c`.
+- The Proteus project references `..\\Projects\\Debug\\Exe\\lebas.hex`, which is distinct from the repository-root filename/path. The referenced file may be missing or resolve differently on another machine.
+- Once a compiler/toolchain is selected, build a fresh HEX from the reviewed source, configure the ATmega32 model to load that exact output, and record the compiler/build result. Only then should the HEX be described as matching the source.
+
 ## Verification checklist
 
 - [ ] Confirm the exact ATmega32 clock frequency in Proteus and the compiler project.
